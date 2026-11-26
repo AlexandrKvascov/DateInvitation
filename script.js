@@ -1,57 +1,70 @@
 
 // НАСТРОЙКИ ПРИГЛАШЕНИЯ
-// Для нового свидания достаточно менять этот объект.
 
 const CONFIG = {
-  title: 'Я хочу позвать тебя на свидание',
+  title: 'Я хочу пригласить тебя на свидание',
 
-  intro:
-    'Мы знакомы уже больше семи лет. ' +
-    'И мне хочется объединить два повода: ' +
-    'нашу годовщину знакомства и 31 октября.\n\n' +
-    'Как насчёт провести субботу вместе?',
+intro:
+  'В пятницу мне приходит зарплата, а значит, ' +
+  'появляется прекрасная возможность потратить ' +
+  'часть денег на что-нибудь приятное.\n\n' +
+  'Например, на наше совместное времяпрепровождение.\n\n' +
+  'Как насчёт провести субботу вместе?',
 
   yesText:
-    'Тогда давай выберем, что нам больше нравится.',
+    'Тогда давай выберем, чем займёмся. ' +
+    'Я готов рассмотреть любые предложения.',
 
   maybeText:
     'Можно просто посмотреть варианты. ' +
-    'Ни к чему не обязывает.',
+    'Ничего выбирать прямо сейчас не обязательно. ' +
+    'Я просто хочу провести с тобой время.',
 
-  tiredTitle: 'Всё хорошо',
+  tiredTitle: 'Тогда отдыхай',
 
   tiredText:
-    'Я понимаю. Тогда отдохни, ничего выбирать ' +
-    'не нужно. В другой раз придумаем что-нибудь.',
+    'Никаких проблем. Отдыхай, набирайся сил. ' +
+    'Свидание никуда не убежит. ' +
+    'Будет настроение — обязательно что-нибудь придумаем.',
 
   options: [
     {
-      title: 'Костюмы и вечер в городе',
+      title: 'Кино',
       description:
-        'Нарядиться и сходить в несколько интересных мест.'
+        'Выбрать интересный фильм, купить вкусняшек ' +
+        'и провести пару часов вместе.'
     },
     {
-      title: 'Бильярд',
+      title: 'Ресторан',
       description:
-        'Просто поиграть, поболтать и хорошо ' +
-        'провести время.'
+        'Сходить куда-нибудь вкусно поесть, ' +
+        'поболтать и никуда не торопиться.'
     },
     {
-      title: 'Тихое место с кино',
+      title: 'Музей',
       description:
-        'Устроиться поудобнее и посмотреть ужастики.'
+        'Посмотреть что-нибудь интересное, ' +
+        'красивое или совершенно необычное.'
     },
     {
-      title: 'Вечер дома',
+      title: 'Прогулка',
       description:
-        'Еда, плед и ужастики без необходимости ' +
-        'куда-то ехать.'
+        'Пройтись по городу, найти красивое место ' +
+        'и просто провести время вместе.'
+    },
+    {
+      title: 'Развлечения',
+      description:
+        'Бильярд, боулинг, игровые автоматы ' +
+        'или что-нибудь ещё. Главное — повеселиться.'
     }
   ],
 
-  // Сюда потом вставишь адрес Google Apps Script.
-  // Токен Telegram-бота здесь НЕ указывать.
-  relayUrl: 'https://script.google.com/macros/s/AKfycbwXrV62u8Rctxlr4KLuQP-CnAx8EUfVV2A-btrnhtOQK9LtCZqRC2Gzo0cMZjuoUOaS/exec'
+  // Google Apps Script.
+  // Telegram-токен здесь не хранится.
+
+  relayUrl:
+    'https://script.google.com/macros/s/AKfycbwXrV62u8Rctxlr4KLuQP-CnAx8EUfVV2A-btrnhtOQK9LtCZqRC2Gzo0cMZjuoUOaS/exec'
 };
 
 
@@ -84,12 +97,12 @@ function screen(id) {
 
 
 // ОТПРАВКА УВЕДОМЛЕНИЯ В TELEGRAM
-// Через Google Apps Script.
 
 async function notify(event, choice = '') {
   if (!CONFIG.relayUrl) {
     $('delivery').textContent =
       'Автоуведомления пока не подключены.';
+
     return;
   }
 
@@ -107,8 +120,6 @@ async function notify(event, choice = '') {
       })
     });
 
-    // Режим no-cors не позволяет проверить,
-    // действительно ли Telegram получил сообщение.
     $('delivery').textContent =
       'Ответ передан на отправку. ' +
       'Доставка не подтверждается браузером.';
@@ -142,12 +153,14 @@ function showResult(
 }
 
 
-// ПЕРВЫЙ ОТВЕТ:
-// ДА / ПОДУМАЮ / УСТАЛА
+// ПЕРВЫЙ ОТВЕТ
 
 function firstAnswer(value) {
   answer = value;
   chosen = -1;
+
+  // Если Настя устала — не предлагаем выбирать
+  // варианты свидания.
 
   if (value === 'no') {
     showResult(
@@ -160,15 +173,20 @@ function firstAnswer(value) {
     return;
   }
 
+  // Тексты для двух остальных ответов.
+
   $('choices-text').textContent =
     value === 'yes'
       ? CONFIG.yesText
       : CONFIG.maybeText;
 
+  // Сбрасываем предыдущий выбор.
+
   $('send-choice').disabled = true;
   $('option-list').replaceChildren();
 
-  // Формируем карточки вариантов из CONFIG.
+  // Создаём карточки вариантов.
+
   CONFIG.options.forEach((item, index) => {
     const button = document.createElement('button');
 
@@ -182,6 +200,8 @@ function firstAnswer(value) {
     description.textContent = item.description;
 
     button.append(title, description);
+
+    // Выбор варианта.
 
     button.addEventListener('click', () => {
       chosen = index;
@@ -203,8 +223,8 @@ function firstAnswer(value) {
 
   screen('choices');
 
-  // Отправляем первый ответ сразу.
-  // Не требуется выбирать конкретное свидание.
+  // Отправляем первый ответ в Telegram.
+
   notify(value);
 }
 
@@ -228,7 +248,125 @@ $('maybe').addEventListener('click', () => {
 $('no').addEventListener('click', () => {
   firstAnswer('no');
 });
+// УБЕГАЮЩИЕ КНОПКИ
 
+const buttonsArea = document.querySelector('.buttons');
+
+const fleeingButtons = [
+  $('maybe'),
+  $('no')
+];
+
+function moveButton(button, pointerX = null, pointerY = null) {
+  const area = buttonsArea.getBoundingClientRect();
+
+  const maxX = area.width - button.offsetWidth;
+  const maxY = area.height - button.offsetHeight;
+
+  const yes = $('yes');
+
+  const currentX = button.offsetLeft;
+  const currentY = button.offsetTop;
+
+  let bestPosition = null;
+  let bestDistance = -1;
+
+  // Ищем позицию подальше от курсора
+  // и от второй убегающей кнопки.
+
+  for (let i = 0; i < 80; i++) {
+    const x = Math.random() * maxX;
+    const y = 75 + Math.random() * Math.max(0, maxY - 75);
+
+    const centerX = area.left + x + button.offsetWidth / 2;
+    const centerY = area.top + y + button.offsetHeight / 2;
+
+    const overlapsYes =
+      x < yes.offsetLeft + yes.offsetWidth &&
+      x + button.offsetWidth > yes.offsetLeft &&
+      y < yes.offsetTop + yes.offsetHeight &&
+      y + button.offsetHeight > yes.offsetTop;
+
+    if (overlapsYes) continue;
+
+    const other = fleeingButtons.find(el => el !== button);
+
+    const overlapsOther =
+      x < other.offsetLeft + other.offsetWidth &&
+      x + button.offsetWidth > other.offsetLeft &&
+      y < other.offsetTop + other.offsetHeight &&
+      y + button.offsetHeight > other.offsetTop;
+
+    if (overlapsOther) continue;
+
+    let distance = 1000;
+
+    if (pointerX !== null && pointerY !== null) {
+      distance = Math.hypot(
+        centerX - pointerX,
+        centerY - pointerY
+      );
+    }
+
+    if (distance > bestDistance) {
+      bestDistance = distance;
+      bestPosition = { x, y };
+    }
+  }
+
+  if (bestPosition) {
+    button.style.left = `${bestPosition.x}px`;
+    button.style.top = `${bestPosition.y}px`;
+  }
+}
+
+
+// Компьютер: убегаем ещё до нажатия.
+
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+
+  fleeingButtons.forEach(button => {
+    const rect = button.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const distance = Math.hypot(
+      event.clientX - centerX,
+      event.clientY - centerY
+    );
+
+    if (distance < 90) {
+      moveButton(button, event.clientX, event.clientY);
+    }
+  });
+});
+
+
+// Телефон: убегаем при попытке прикосновения.
+
+fleeingButtons.forEach(button => {
+
+  button.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    moveButton(
+      button,
+      event.clientX,
+      event.clientY
+    );
+  }, true);
+
+  button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    moveButton(button);
+  }, true);
+
+});
 
 // НАВИГАЦИЯ
 
@@ -241,29 +379,29 @@ $('restart').addEventListener('click', () => {
 });
 
 
-// ПОДТВЕРЖДЕНИЕ ВАРИАНТА СВИДАНИЯ
+// ПОДТВЕРЖДЕНИЕ ВЫБОРА
 
 $('send-choice').addEventListener('click', () => {
   if (chosen < 0) return;
 
   const selected = CONFIG.options[chosen].title;
 
-  const text =
-    answer === 'yes'
-      ? `Я выбрала вариант «${selected}».`
-      : `Мне понравился вариант «${selected}», ` +
-        'но я ещё подумаю.';
+  const isYes = answer === 'yes';
+
+  const message = isYes
+    ? `Я выбрала вариант «${selected}».`
+    : `Мне понравился вариант «${selected}», но я ещё подумаю.`;
 
   showResult(
-    answer === 'yes'
+    isYes
       ? 'Договорились!'
       : 'Без спешки',
 
-    answer === 'yes'
+    isYes
       ? `Выбран вариант: ${selected}. Я буду рад.`
       : `Вариант «${selected}» можно оставить как идею.`,
 
-    text,
+    message,
     'choice',
     selected
   );
@@ -275,7 +413,9 @@ $('send-choice').addEventListener('click', () => {
 $('manual').addEventListener('click', () => {
   if (navigator.share) {
     navigator
-      .share({ text: lastMessage })
+      .share({
+        text: lastMessage
+      })
       .catch(() => {});
 
   } else {

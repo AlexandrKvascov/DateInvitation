@@ -4,93 +4,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7c2dd">
-  <title>Приглашение</title>
+  <meta name="theme-color" content="#263c35">
+  <meta name="description" content="Небольшое приглашение на свидание">
+  <title>Одно предложение</title>
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <div class="illustration" aria-hidden="true"></div>
+  <div class="background" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="background-glow"></div>
+  </div>
 
-  <main class="paper" aria-live="polite">
-    <div class="paper-top" aria-hidden="true">✦ · ✧ · ✦</div>
+  <main class="page">
 
-    <!-- Первый экран: приглашение -->
+    <header class="site-header">
+      <span class="header-label">ЛИЧНОЕ ПРИГЛАШЕНИЕ</span>
+      <span class="header-number">№ 001</span>
+    </header>
+
+    <!-- Первый экран -->
     <section id="welcome" class="screen">
-      <p class="eyebrow">МАЛЕНЬКОЕ ПРИГЛАШЕНИЕ</p>
+
+      <div class="rat-scene" aria-hidden="true">
+        <svg viewBox="0 0 240 150" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <!-- Хвост -->
+          <path d="M145 112
+                   C190 130 205 100 190 86
+                   C180 76 168 87 180 92"
+                stroke="#B56E50"
+                stroke-width="4"
+                stroke-linecap="round"/>
+
+          <!-- Тело -->
+          <ellipse cx="113" cy="91" rx="55" ry="34"
+                   fill="#A9A19A"/>
+
+          <!-- Голова -->
+          <ellipse cx="69" cy="78" rx="31" ry="28"
+                   fill="#BDB4AB"/>
+
+          <!-- Уши -->
+          <circle cx="54" cy="53" r="13"
+                  fill="#BDB4AB"/>
+          <circle cx="54" cy="53" r="7"
+                  fill="#C98987"/>
+
+          <circle cx="83" cy="54" r="12"
+                  fill="#BDB4AB"/>
+          <circle cx="83" cy="54" r="6"
+                  fill="#C98987"/>
+
+          <!-- Мордочка -->
+          <ellipse cx="44" cy="88" rx="17" ry="12"
+                   fill="#D5C9BB"/>
+
+          <!-- Нос -->
+          <circle cx="29" cy="84" r="4"
+                  fill="#BD7778"/>
+
+          <!-- Глаз -->
+          <circle cx="63" cy="73" r="3.5"
+                  fill="#35332F"/>
+
+          <!-- Лапки -->
+          <path d="M78 116 L71 126 M111 120 L109 130
+                   M145 115 L151 125"
+                stroke="#8D827A"
+                stroke-width="5"
+                stroke-linecap="round"/>
+
+          <!-- Усы -->
+          <path d="M34 91 L13 87 M34 96 L12 100"
+                stroke="#8D827A"
+                stroke-width="1.5"
+                stroke-linecap="round"/>
+
+          <!-- Деталь -->
+          <path d="M94 64 Q110 52 122 66"
+                stroke="#D7C4A6"
+                stroke-width="3"
+                stroke-linecap="round"/>
+        </svg>
+
+        <span class="rat-caption">маленький организатор свидания</span>
+      </div>
+
+      <p class="eyebrow">У МЕНЯ ЕСТЬ ИДЕЯ</p>
 
       <h1 id="title"></h1>
+
+      <div class="separator">
+        <span></span>
+        <span class="separator-dot"></span>
+        <span></span>
+      </div>
+
       <p id="intro" class="intro"></p>
 
       <div class="buttons">
-        <button class="candy pink" id="yes" type="button">
-          Да, хочу
+        <button class="action-button primary"
+                id="yes" type="button">
+          Да, хочу!
+          <span>→</span>
         </button>
 
-        <button class="candy lilac" id="maybe" type="button">
+        <button class="action-button secondary"
+                id="maybe" type="button">
           Я подумаю
         </button>
 
-        <button class="candy peach" id="no" type="button">
+        <button class="action-button quiet"
+                id="no" type="button">
           Я устала
         </button>
       </div>
+
+      <p class="small-note">
+        Никаких обязательств. Только предложение.
+      </p>
+
     </section>
 
-    <!-- Второй экран: варианты свидания -->
+    <!-- Второй экран -->
     <section id="choices" class="screen hidden">
-      <p class="eyebrow">НЕБОЛЬШОЕ ПРИКЛЮЧЕНИЕ</p>
 
-      <h2 id="choices-title">Что выберем?</h2>
+      <div class="section-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M12 45 Q32 15 52 45"
+                stroke="currentColor"
+                stroke-width="2"/>
+          <path d="M17 45 H47"
+                stroke="currentColor"
+                stroke-width="2"/>
+          <circle cx="32" cy="21" r="5"
+                  fill="currentColor"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">ПЛАН НА ВЕЧЕР</p>
+
+      <h2 id="choices-title">Куда отправимся?</h2>
+
       <p id="choices-text" class="intro"></p>
 
       <div id="option-list" class="option-list"></div>
 
-      <button
-        class="candy pink"
-        id="send-choice"
-        type="button"
-        disabled
-      >
-        Выбрать
+      <button class="action-button primary"
+              id="send-choice"
+              type="button"
+              disabled>
+        Остановимся на этом
+        <span>→</span>
       </button>
 
-      <button class="plain" id="back" type="button">
-        Назад
+      <button class="text-button" id="back" type="button">
+        ← Вернуться назад
       </button>
+
     </section>
 
-    <!-- Третий экран: результат -->
+    <!-- Третий экран -->
     <section id="result" class="screen hidden">
-      <p class="eyebrow">СПАСИБО ЗА ОТВЕТ</p>
+
+      <div class="result-rat" aria-hidden="true">
+        <svg viewBox="0 0 100 80" fill="none">
+          <ellipse cx="48" cy="48" rx="29" ry="20"
+                   fill="#A9A19A"/>
+          <circle cx="28" cy="38" r="17"
+                  fill="#BDB4AB"/>
+          <circle cx="19" cy="24" r="8"
+                  fill="#C98987"/>
+          <circle cx="38" cy="24" r="8"
+                  fill="#C98987"/>
+          <circle cx="23" cy="35" r="2.5"
+                  fill="#35332F"/>
+          <ellipse cx="13" cy="45" rx="8" ry="5"
+                   fill="#D5C9BB"/>
+          <circle cx="7" cy="43" r="2.5"
+                  fill="#BD7778"/>
+          <path d="M73 52 Q99 68 90 48"
+                stroke="#B56E50"
+                stroke-width="3"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">ОТВЕТ ПОЛУЧЕН</p>
 
       <h2 id="result-title"></h2>
+
       <p id="result-text" class="intro"></p>
 
-      <p
-        id="delivery"
-        class="delivery"
-        role="status"
-      ></p>
+      <p id="delivery" class="delivery" role="status"></p>
 
-      <button
-        class="candy lilac"
-        id="manual"
-        type="button"
-      >
+      <button class="action-button primary"
+              id="manual"
+              type="button">
         Отправить ответ сообщением
+        <span>↗</span>
       </button>
 
-      <button class="plain" id="restart" type="button">
-        В начало
+      <button class="text-button" id="restart" type="button">
+        Вернуться в начало
       </button>
+
     </section>
 
-    <div class="paper-bottom" aria-hidden="true">
-      ✦ · ✧ · ✦
-    </div>
+    <footer class="site-footer">
+      <span>Сделано с определённой симпатией</span>
+      <span class="footer-mark">✳</span>
+    </footer>
+
   </main>
 </body>
 </html>
